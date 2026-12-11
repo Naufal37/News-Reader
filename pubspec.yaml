@@ -52,6 +52,14 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
 
+# Plugin Android versi 2.5.x (shared_preferences) dan 2.3.x (path_provider)
+# menarik paket `jni` yang butuh build native CMake. Di PC ini CMake 3.22.1
+# tidak kompatibel dengan NDK 28, jadi dikunci ke versi platform-channel.
+# Versi ini juga lebih kecil karena tidak membawa library native tambahan.
+dependency_overrides:
+  shared_preferences_android: 2.4.28
+  path_provider_android: 2.2.23
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 

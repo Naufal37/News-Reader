@@ -150,6 +150,10 @@ Optimasi yang dipakai:
 - `--split-debug-info` memisahkan simbol Dart dari APK
 - `--target-platform android-arm` menghindari library ABI yang tidak dipakai
 - heap Gradle `-Xmx2G` (bukan 8G) agar Dart VM tidak crash di PC 8 GB
+- `dependency_overrides` mengunci `shared_preferences_android` 2.4.28 dan
+  `path_provider_android` 2.2.23. Versi yang lebih baru menarik paket `jni`
+  yang butuh CMake native; CMake 3.22.1 di SDK ini tidak cocok dengan NDK 28.
+  Versi lama memakai platform channel, lebih ringan, dan API-nya sama.
 
 ## Catatan Build Android
 
