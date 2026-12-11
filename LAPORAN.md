@@ -6,7 +6,6 @@
 | --- | --- |
 | Nama | Naufal Baihaqi |
 | NIS | 14717/1819.063 |
-| Anggota | Naufal Baihaqi, Ahmad Wildan Maulana |
 | Kelas | XI-PPLG-1 |
 | Tanggal | 23 November 2026 |
 
@@ -18,21 +17,19 @@
 
 ## Pembagian Tugas
 
-### Siswa 1 — Naufal Baihaqi
+### Naufal Baihaqi
 
 - Membuat `ApiConstants`, `AppConstants`, dan exception domain.
 - Membuat `NewsModel` dengan parsing manual JSON dan format tanggal `id_ID`.
 - Membuat `NewsRemoteDataSource`, `NewsLocalDataSource`, dan
   `NewsRepositoryImpl` beserta kontrak `NewsRepository` di layer domain.
 - Mengatur dependency injection di `main.dart` serta inisialisasi locale.
-
-### Siswa 2 — Ahmad Wildan Maulana
-
 - Membuat `NewsProvider` (ViewModel berita) dan `ThemeProvider`.
 - Membangun `NewsListScreen` (Stateful), `NewsDetailScreen`, dan
   `BookmarkScreen` (Stateless).
 - Membuat widget `NewsItem` dan `CategoryChips`, serta `AppTheme`.
 - Membuat 13 test otomatis dan dokumentasi README/LAPORAN.
+
 
 ## Langkah Pengerjaan Singkat
 

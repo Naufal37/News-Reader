@@ -7,8 +7,7 @@ menggunakan arsitektur **MVVM** dan **Provider**. Tidak memerlukan API key.
 
 | Peran | Nama | Kelas |
 | --- | --- | --- |
-| Siswa 1 — Data, API & ViewModel | Naufal Baihaqi | XI-PPLG-1 |
-| Siswa 2 — UI, Testing & Dokumentasi | Ahmad Wildan Maulana | XI-PPLG-1 |
+| Pengembang (Data, API, UI, Testing & Dokumentasi) | Naufal Baihaqi | XI-PPLG-1 |
 
 ## Teknologi
 
