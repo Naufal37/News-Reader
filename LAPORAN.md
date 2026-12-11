@@ -55,6 +55,8 @@
 | `DateFormat(..., 'id_ID')` melempar `LocaleDataException` di test. | `initializeDateFormatting('id_ID')` di `main()` dan `setUpAll()`. |
 | Widget test memilih `GridView` karena surface default 800×600. | `tester.binding.setSurfaceSize(const Size(400, 800))`. |
 | Dart VM sesekali crash saat membangun native assets `objective_c` di Windows. | Perintah dijalankan ulang hingga cache terbentuk. |
+| Kotlin gagal dengan `Could not close incremental caches` / `different roots` karena proyek di drive D: dan Pub Cache di C:. | `kotlin.incremental=false` ditambahkan di `android/gradle.properties`; folder `build/` dan `android/.gradle/` dibersihkan. |
+| File lock pada `build/jni` setelah build terputus. | Gradle daemon dihentikan, proses `cmake` residual dimatikan, folder build dihapus, lalu build diulang. |
 | Nama screenshot dari HP belum sesuai slot laporan. | Panduan rename ada di `screenshot/PETUNJUK.md`; skrip menyisipkan otomatis. |
 
 ## Hasil

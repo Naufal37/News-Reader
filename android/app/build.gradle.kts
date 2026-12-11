@@ -31,9 +31,36 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Signing dengan debug key agar `flutter run --release` tetap bisa
+            // dipakai tanpa keylocal store (cukup untuk tugas/grading).
             signingConfig = signingConfigs.getByName("debug")
+
+            // R8 membuang kode Kotlin/Java/plugin yang tidak dipakai.
+            isMinifyEnabled = true
+            // Resource shrinker membuang drawable/string/layout yang tidak dipakai.
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+        }
+    }
+
+    packagingOptions {
+        // Kompres library native di APK supaya ukuran file lebih kecil.
+        jniLibs {
+            useLegacyPackaging = false
+        }
+        // Buang metadata dependensi yang tidak dibutuhkan di runtime.
+        resources {
+            excludes += setOf(
+                "META-INF/*.kotlin_module",
+                "META-INF/DEPENDENCIES",
+                "META-INF/LICENSE",
+                "META-INF/LICENSE.txt",
+                "META-INF/NOTICE",
+                "META-INF/NOTICE.txt",
+            )
         }
     }
 }

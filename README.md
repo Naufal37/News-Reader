@@ -127,6 +127,54 @@ flutter test       # 13/13 test passed
 Izinkan akses internet di HP/emulator. Permission `INTERNET` sudah ditambahkan
 di `android/app/src/main/AndroidManifest.xml`.
 
+## Build APK ringan
+
+Build debug (`flutter run` / `assembleDebug`) memakai JIT dan membundle semua
+ABI, sehingga APK bisa ±160 MB dan berat di HP lama. Untuk penyerahan/grading,
+bangun release AOT yang sudah di-minify dengan R8 dan resource shrinker:
+
+```powershell
+# dari folder News_reader/, bukan dari kode/
+powershell -ExecutionPolicy Bypass -File .\build_apk.ps1
+```
+
+Secara default skrip hanya menargetkan `android-arm` (32-bit), cocok untuk HP
+lama seperti Infinix X657B. APK keluar di `News_reader/apk/` (sekitar 10–20 MB).
+Opsi lain: `-Target arm64`, `-Target all`, atau `-Install` untuk langsung
+memasangnya ke HP yang terhubung. `.\run.ps1 -Release` juga bisa dipakai untuk
+menjalankan mode release tanpa menginstall APK.
+
+Optimasi yang dipakai:
+
+- `isMinifyEnabled = true` + `isShrinkResources = true` di `buildTypes.release`
+- `--split-debug-info` memisahkan simbol Dart dari APK
+- `--target-platform android-arm` menghindari library ABI yang tidak dipakai
+- heap Gradle `-Xmx2G` (bukan 8G) agar Dart VM tidak crash di PC 8 GB
+
+## Catatan Build Android
+
+Proyek ini berada di drive `D:`, sementara Pub Cache default ada di `C:`.
+Kotlin incremental compiler tidak bisa menghitung path relatif lintas drive
+(`this and base files have different roots`), sehingga `kotlin.incremental=false`
+ditambahkan di `android/gradle.properties`. Ini bukan error pada kode Kotlin
+aplikasi; `MainActivity.kt` hanya file generator Flutter standar.
+
+Jika build pernah terputus dan muncul error cache/lock (`Could not close
+incremental caches`, `Unable to delete directory ... build/jni`), jalankan:
+
+```bash
+cd android
+gradlew.bat --stop
+cd ..
+flutter clean
+flutter pub get
+flutter build apk --release
+```
+
+Gunakan `--release` untuk penyerahan; `--debug` hanya untuk development dan
+menghasilkan APK jauh lebih besar. Pastikan tidak ada proses `cmake`/`ninja`
+sisa dari build sebelumnya.
+
 ## Catatan Testing
 
 `NewsRepository` dan `NewsLocalDataSource` sengaja dibuat sebagai antarmuka.
